@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop - Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>MyShop</h1>
+
+    
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</nav>
+
+</header>
+
+<!-- SEARCH -->
+<form id="searchForm">
+    <input type="text" id="searchInput" placeholder="Search for products..." required>
+    <button type="submit">Search</button>
+</form>
+
+<!-- PRODUCTS -->
+<section>
+    <h2>Shop Our Products</h2>
+<div class="shop-controls">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search products..."
+    >
+
+</div>
+<select id="categoryFilter">
+    <option value="all">All Categories</option>
+    <option value="clothing">Clothing</option>
+    <option value="electronics">Electronics</option>
+    <option value="handmade">Handmade</option>
+</select>
+<select id="sortPrice">
+    <option value="default">Sort by Price</option>
+    <option value="low-high">Price: Low to High</option>
+    <option value="high-low">Price: High to Low</option>
+</select>
+    <div class="products" id="productsContainer">
+
+        <div class="product-card">
+            <img src="jacket.jpg" alt="Men's Jacket">
+            <h3>Men's Jacket</h3>
+            <p class="price">₹700</p>
+            <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="headphone.jpg" alt="Wireless Headset">
+            <h3>Wireless Headset</h3>
+            <p class="price">₹1000</p>
+            <button type="button">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="crochet.jpg" alt="Flower Crochet">
+            <h3>Flower Crochet</h3>
+            <p class="price">₹500</p>
+            <button type="button">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 MyShop. All rights reserved.</p>
+</footer>
+
+<script src="script1.js"></script>
+
+</body>
+</html>

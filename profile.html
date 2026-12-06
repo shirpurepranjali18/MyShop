@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MyShop</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(109, 66, 104, 0.12);
+            border: 1px solid #F3D9E3;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #E6B7C5;
+            color: #6D4268;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .profile-details {
+            background: #FCEAF1;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .profile-details p {
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .profile-actions a {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #6D4268;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .profile-actions a:hover {
+            background: #4D2B49;
+            color: white;
+        }
+
+        .profile-actions button {
+            background: #E6B7C5;
+            color: #4D2B49;
+        }
+
+        @media (max-width: 600px) {
+            .profile-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MyShop</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</nav>
+
+<section class="profile-container">
+
+    <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar">M</div>
+        <h2>My Profile</h2>
+        <p>Welcome to your MyShop account!</p>
+    </div>
+
+    <div class="profile-details">
+        <p><strong>Account:</strong> <span id="profileEmail">Loading...</span></p>
+        <p><strong>Status:</strong> Logged In</p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="shop.html">Continue Shopping</a>
+        <a href="cart.html">View My Cart</a>
+        <button type="button" id="logoutButton">Logout</button>
+    </div>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 MyShop. All rights reserved.</p>
+</footer>
+
+<script src="script1.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const loggedIn = localStorage.getItem("myShopLoggedIn");
+        const storedUser = localStorage.getItem("myShopUser");
+
+        if (!loggedIn || !storedUser) {
+            alert("Please login first!");
+            window.location.href = "login.html";
+            return;
+        }
+
+        let email = storedUser;
+
+        try {
+            const userData = JSON.parse(storedUser);
+            if (userData && typeof userData === "object") {
+                email = userData.email || userData.name || storedUser;
+            }
+        } catch (error) {
+            email = storedUser;
+        }
+
+        document.getElementById("profileEmail").textContent = email;
+        document.getElementById("profileAvatar").textContent =
+            String(email).charAt(0).toUpperCase();
+    });
+</script>
+
+</body>
+</html>
